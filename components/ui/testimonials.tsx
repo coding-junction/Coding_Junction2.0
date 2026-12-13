@@ -103,7 +103,7 @@ function Testimonials() {
   }, [api]);
 
   return (
-    <section className="w-full py-16 md:py-24 px-4 sm:px-8 md:px-6 lg:px-8 overflow-hidden">
+    <section className="w-full py-20 md:py-28 px-4 sm:px-8 md:px-6 lg:px-8 overflow-hidden bg-background dark:bg-[#030303]">
       <div className="container mx-auto">
         <div className="flex flex-col gap-12">
           {/* Section Header */}
@@ -114,16 +114,16 @@ function Testimonials() {
             transition={{ duration: 0.7, ease: [0.25, 0.4, 0.25, 1] }}
             className="text-center"
           >
-            <p className="text-sm uppercase tracking-[0.2em] text-indigo-400 mb-3 font-medium">
-              Testimonials
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-indigo-600 dark:text-indigo-300/80 mb-3">
+              05 // Testimonials
             </p>
-            <h2 className="text-3xl md:text-5xl font-bold text-foreground dark:text-white">
+            <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight text-foreground dark:text-white">
               What Our{" "}
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-400">
+              <span className="font-editorial italic font-normal bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 via-foreground to-rose-500 dark:from-indigo-300 dark:via-white dark:to-rose-300">
                 Coders Say
               </span>
             </h2>
-            <p className="mt-4 text-sm md:text-base text-muted-foreground max-w-lg mx-auto">
+            <p className="mt-4 text-sm md:text-base text-muted-foreground dark:text-white/60 max-w-lg mx-auto">
               Hear from the members who&apos;ve grown, built, and thrived as
               part of Coding Junction.
             </p>
@@ -147,53 +147,48 @@ function Testimonials() {
                     className="pl-4 md:basis-1/2 lg:basis-1/3"
                     key={index}
                   >
-                    <div className="group relative h-full rounded-2xl border border-black/[0.06] dark:border-white/[0.06] p-[1px] bg-gradient-to-b from-black/[0.02] dark:from-white/[0.04] to-transparent transition-all duration-500 hover:border-black/[0.12] dark:hover:border-white/[0.12]">
-                      <div className="relative flex flex-col justify-between h-full rounded-2xl bg-white dark:bg-[#0a0a0f] p-6 md:p-7 overflow-hidden shadow-sm dark:shadow-none">
-                        {/* Hover glow */}
-                        <div className="absolute -top-16 -right-16 h-32 w-32 rounded-full bg-indigo-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-700 blur-3xl" />
-
+                    <div className="group relative h-full rounded-2xl border border-black/10 dark:border-white/10 hover:border-indigo-400/40 dark:hover:border-indigo-300/30 bg-card dark:bg-[#0a0a0a] p-6 md:p-7 flex flex-col justify-between transition-colors duration-300">
                         {/* Quote icon */}
-                        <Quote className="h-8 w-8 text-indigo-500/30 mb-4 rotate-180" />
+                        <Quote className="h-7 w-7 text-foreground/15 dark:text-white/20 mb-4 rotate-180" />
 
                         {/* Stars */}
                         <div className="flex gap-1 mb-4">
                           {Array.from({ length: 5 }).map((_, i) => (
                             <Star
                               key={i}
-                              className={`h-4 w-4 ${
+                              className={`h-3.5 w-3.5 ${
                                 i < testimonial.rating
-                                  ? "fill-amber-400 text-amber-400"
-                                  : "fill-gray-200 text-gray-200 dark:fill-gray-700 dark:text-gray-700"
+                                  ? "fill-foreground text-foreground dark:fill-white dark:text-white"
+                                  : "fill-foreground/10 text-foreground/10 dark:fill-white/10 dark:text-white/10"
                               }`}
                             />
                           ))}
                         </div>
 
                         {/* Quote text */}
-                        <p className="text-sm md:text-[15px] leading-relaxed text-gray-600 dark:text-gray-300 mb-6 flex-1">
+                        <p className="text-sm md:text-[15px] leading-relaxed text-muted-foreground dark:text-white/75 mb-6 flex-1">
                           &ldquo;{testimonial.quote}&rdquo;
                         </p>
 
                         {/* Divider */}
-                        <div className="h-px w-full bg-gradient-to-r from-transparent via-black/10 dark:via-white/10 to-transparent mb-5" />
+                        <div className="h-px w-full bg-black/10 dark:bg-white/10 mb-5" />
 
                         {/* Author */}
                         <div className="flex items-center gap-3">
-                          <div className={`h-10 w-10 rounded-full bg-gradient-to-br ${testimonial.gradient} flex items-center justify-center shadow-md flex-shrink-0`}>
-                            <span className="text-white text-xs font-bold tracking-wide">
+                          <div className="h-10 w-10 rounded-full border border-black/15 dark:border-white/20 bg-black/[0.04] dark:bg-white/[0.06] flex items-center justify-center flex-shrink-0">
+                            <span className="font-mono text-foreground dark:text-white text-xs font-semibold tracking-wide">
                               {testimonial.initials}
                             </span>
                           </div>
                           <div>
-                            <p className="text-sm font-semibold text-gray-900 dark:text-white">
+                            <p className="text-sm font-semibold text-foreground dark:text-white">
                               {testimonial.name}
                             </p>
-                            <p className="text-xs text-gray-500">
+                            <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground dark:text-white/45">
                               {testimonial.role}
                             </p>
                           </div>
                         </div>
-                      </div>
                     </div>
                   </CarouselItem>
                 ))}
@@ -206,10 +201,10 @@ function Testimonials() {
                 <button
                   key={index}
                   onClick={() => api?.scrollTo(index)}
-                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                     current === index
-                      ? "w-8 bg-indigo-500"
-                      : "w-2 bg-black/15 hover:bg-black/30 dark:bg-white/20 dark:hover:bg-white/40"
+                      ? "w-8 bg-foreground dark:bg-white"
+                      : "w-2 bg-black/20 hover:bg-black/40 dark:bg-white/20 dark:hover:bg-white/40"
                   }`}
                   aria-label={`Go to slide ${index + 1}`}
                 />

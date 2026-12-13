@@ -51,25 +51,25 @@ const FAQ = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section className="w-full max-w-full px-4 md:px-8 lg:px-16 xl:px-20 py-16 md:py-24 overflow-hidden">
+    <section className="w-full max-w-full px-4 md:px-8 lg:px-16 xl:px-20 py-20 md:py-28 overflow-hidden bg-background dark:bg-[#030303]">
       {/* Section Header */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-100px" }}
         transition={{ duration: 0.7, ease: [0.25, 0.4, 0.25, 1] }}
-        className="text-center mb-12 md:mb-16"
+        className="text-center mb-14 md:mb-16"
       >
-        <p className="text-sm uppercase tracking-[0.2em] text-indigo-400 mb-3 font-medium">
-          Got Questions?
+        <p className="font-mono text-xs uppercase tracking-[0.25em] text-indigo-600 dark:text-indigo-300/80 mb-3">
+          09 // Got Questions?
         </p>
-        <h2 className="text-3xl md:text-5xl font-bold text-foreground dark:text-white">
+        <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight text-foreground dark:text-white">
           Frequently Asked{" "}
-          <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-violet-400 to-purple-400">
+          <span className="font-editorial italic font-normal bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 via-foreground to-rose-500 dark:from-indigo-300 dark:via-white dark:to-rose-300">
             Questions
           </span>
         </h2>
-        <p className="mt-4 text-sm md:text-base text-muted-foreground max-w-lg mx-auto">
+        <p className="mt-4 text-sm md:text-base text-muted-foreground dark:text-white/60 max-w-lg mx-auto">
           Everything you need to know about Coding Junction. Can&apos;t find what
           you&apos;re looking for? Reach out to us!
         </p>
@@ -92,13 +92,13 @@ const FAQ = () => {
               }}
             >
               <div
-                className={`glass-card transition-all duration-300 ${
+                className={`rounded-2xl border bg-card dark:bg-[#0a0a0a] transition-colors duration-300 ${
                   isOpen
-                    ? "border-indigo-500/30 dark:border-indigo-500/30"
-                    : ""
+                    ? "border-indigo-400/50 dark:border-indigo-300/40"
+                    : "border-black/10 dark:border-white/10 hover:border-black/20 dark:hover:border-white/20"
                 }`}
               >
-                <div className="glass-card-inner">
+                <div>
                   {/* Question */}
                   <button
                     onClick={() =>
@@ -108,25 +108,19 @@ const FAQ = () => {
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <div
-                        className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
+                        className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors duration-300 ${
                           isOpen
-                            ? "bg-gradient-to-br from-indigo-500 to-violet-500 shadow-lg shadow-indigo-500/20"
-                            : "bg-black/[0.04] dark:bg-white/[0.06]"
+                            ? "bg-foreground text-background dark:bg-white dark:text-black"
+                            : "bg-black/[0.04] dark:bg-white/[0.06] text-muted-foreground dark:text-white/60 group-hover:text-foreground dark:group-hover:text-white"
                         }`}
                       >
-                        <HelpCircle
-                          className={`w-4 h-4 transition-colors duration-300 ${
-                            isOpen
-                              ? "text-white"
-                              : "text-muted-foreground group-hover:text-indigo-500"
-                          }`}
-                        />
+                        <HelpCircle className="w-4 h-4" />
                       </div>
                       <span
                         className={`text-sm md:text-base font-semibold transition-colors duration-200 ${
                           isOpen
-                            ? "text-indigo-600 dark:text-indigo-400"
-                            : "text-foreground dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400"
+                            ? "text-foreground dark:text-white"
+                            : "text-foreground/85 dark:text-white/85 group-hover:text-foreground dark:group-hover:text-white"
                         }`}
                       >
                         {faq.question}
@@ -140,8 +134,8 @@ const FAQ = () => {
                       <ChevronDown
                         className={`w-5 h-5 transition-colors duration-200 ${
                           isOpen
-                            ? "text-indigo-500"
-                            : "text-muted-foreground"
+                            ? "text-foreground dark:text-white"
+                            : "text-muted-foreground dark:text-white/45"
                         }`}
                       />
                     </motion.div>
@@ -161,8 +155,8 @@ const FAQ = () => {
                         className="overflow-hidden"
                       >
                         <div className="px-5 md:px-6 pb-5 md:pb-6 pt-0">
-                          <div className="pl-11 border-l-2 border-indigo-500/20 ml-[1px]">
-                            <p className="text-sm md:text-[15px] text-muted-foreground leading-relaxed">
+                          <div className="pl-11 border-l border-black/15 dark:border-white/20 ml-[1px]">
+                            <p className="text-sm md:text-[15px] text-muted-foreground dark:text-white/60 leading-relaxed">
                               {faq.answer}
                             </p>
                           </div>

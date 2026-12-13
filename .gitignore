@@ -47,3 +47,10 @@ next-env.d.ts
 lib/sanity.ts
 .agents
 seo-performance.md
+
+# cloudflare / wrangler (local testing only)
+wrangler.toml
+wrangler.jsonc
+.wrangler/
+.open-next/
+open-next.config.ts

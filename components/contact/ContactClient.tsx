@@ -94,28 +94,25 @@ const ContactClient = () => {
   ];
 
   return (
-    <div className="w-full min-h-screen">
+    <div className="w-full min-h-screen bg-background dark:bg-[#030303]">
       {/* Hero */}
       <section className="relative w-full px-4 md:px-8 lg:px-16 xl:px-20 pt-28 pb-12 md:pt-36 md:pb-16 overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-gradient-to-b from-emerald-500/8 dark:from-emerald-500/15 to-transparent rounded-full blur-3xl pointer-events-none" />
-
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
           className="text-center relative z-10 max-w-3xl mx-auto"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-5">
-            <MessageCircle className="w-3.5 h-3.5" />
+          <p className="font-mono text-xs uppercase tracking-[0.25em] text-indigo-600 dark:text-indigo-300/80 mb-4">
             Get in Touch
-          </div>
-          <h1 className="text-4xl md:text-6xl font-extrabold text-foreground dark:text-white tracking-tight mb-4">
+          </p>
+          <h1 className="font-display text-4xl md:text-6xl font-bold text-foreground dark:text-white tracking-tight mb-4">
             Contact{" "}
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400">
+            <span className="font-editorial italic font-normal bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 via-foreground to-rose-500 dark:from-indigo-300 dark:via-white dark:to-rose-300">
               Us
             </span>
           </h1>
-          <p className="text-muted-foreground text-sm md:text-base max-w-xl mx-auto">
+          <p className="text-muted-foreground dark:text-white/60 text-sm md:text-base max-w-xl mx-auto">
             Have a question, collaboration idea, or just want to say hello?
             We&apos;d love to hear from you!
           </p>
@@ -136,12 +133,12 @@ const ContactClient = () => {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.08 }}
                 >
-                  <div className="glass-card group">
-                    <div className="glass-card-inner p-4 flex items-start gap-4">
+                  <div className="rounded-2xl border border-black/10 dark:border-white/10 hover:border-indigo-400/40 dark:hover:border-indigo-300/30 bg-card dark:bg-[#0a0a0a] group transition-colors duration-300">
+                    <div className="p-4 flex items-start gap-4">
                       <div
-                        className={`w-10 h-10 rounded-xl flex items-center justify-center bg-gradient-to-br ${item.gradient} shadow-lg transition-transform duration-300 group-hover:scale-110 flex-shrink-0`}
+                        className="w-10 h-10 rounded-xl flex items-center justify-center border border-black/10 dark:border-white/15 bg-black/[0.03] dark:bg-white/[0.04] text-indigo-600 dark:text-indigo-200 group-hover:bg-gradient-to-br group-hover:from-indigo-400 group-hover:to-rose-400 group-hover:text-white dark:group-hover:text-[#050505] group-hover:border-transparent transition-colors duration-300 flex-shrink-0"
                       >
-                        <Icon className="w-5 h-5 text-white" />
+                        <Icon className="w-5 h-5" />
                       </div>
                       <div className="min-w-0">
                         <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold mb-0.5">
@@ -308,7 +305,7 @@ const ContactClient = () => {
                   <button
                     type="submit"
                     disabled={status === "sending"}
-                    className="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-semibold text-sm shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:from-indigo-500 hover:to-violet-500 transition-all duration-300 cursor-pointer active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                    className="w-full py-3.5 rounded-full bg-foreground dark:bg-white text-background dark:text-[#050505] font-semibold text-sm hover:opacity-90 transition-all duration-300 cursor-pointer active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                   >
                     {status === "sending" ? (
                       <>

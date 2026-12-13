@@ -28,25 +28,14 @@ const fadeUp = {
 
 export default function PrivacyPolicy() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className="min-h-screen bg-background dark:bg-[#030303] text-foreground dark:text-white">
       {/* Hero */}
-      <div className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 via-purple-500/5 to-rose-500/10 dark:from-indigo-500/20 dark:via-purple-500/10 dark:to-rose-500/20" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-400/10 via-transparent to-transparent dark:from-indigo-400/20" />
-        {/* Grid pattern */}
-        <div
-          className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05]"
-          style={{
-            backgroundImage: `linear-gradient(rgba(99,102,241,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(99,102,241,0.8) 1px, transparent 1px)`,
-            backgroundSize: "60px 60px",
-          }}
-        />
-
-        <div className="container mx-auto px-4 md:px-6 pt-12 pb-20 md:pt-16 md:pb-28 relative">
+      <div className="relative overflow-hidden border-b border-black/10 dark:border-white/10">
+        <div className="container mx-auto px-4 md:px-6 pt-12 pb-16 md:pt-16 md:pb-24 relative">
           <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }}>
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-10 group"
+              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-muted-foreground dark:text-white/55 hover:text-foreground dark:hover:text-white transition-colors mb-10 group"
             >
               <ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform" />
               Back to Home
@@ -54,23 +43,23 @@ export default function PrivacyPolicy() {
           </motion.div>
 
           <div className="max-w-3xl">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="h-16 w-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-xl shadow-indigo-500/20 mb-6"
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="font-mono text-xs uppercase tracking-[0.25em] text-indigo-600 dark:text-indigo-300/80 mb-4"
             >
-              <Shield className="h-8 w-8 text-white" />
-            </motion.div>
+              Legal // Privacy
+            </motion.p>
 
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-4xl md:text-6xl font-bold tracking-tight mb-4"
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="font-display text-4xl md:text-6xl font-bold tracking-tight text-foreground dark:text-white mb-4"
             >
               Privacy{" "}
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 to-purple-500">
+              <span className="font-editorial italic font-normal bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 via-foreground to-rose-500 dark:from-indigo-300 dark:via-white dark:to-rose-300">
                 Policy
               </span>
             </motion.h1>
@@ -78,8 +67,8 @@ export default function PrivacyPolicy() {
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="text-muted-foreground text-base md:text-lg max-w-xl"
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="text-muted-foreground dark:text-white/60 text-base md:text-lg max-w-xl"
             >
               How we collect, use, and protect your personal information at Coding Junction.
             </motion.p>

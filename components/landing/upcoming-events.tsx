@@ -120,28 +120,25 @@ const Event = () => {
   }, []);
 
   return (
-    <section className="w-full px-4 md:px-8 lg:px-16 xl:px-20 py-16 md:py-24 relative overflow-hidden">
-      {/* Subtle background glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gradient-to-b from-indigo-500/5 dark:from-indigo-500/10 to-transparent rounded-full blur-3xl pointer-events-none" />
-
+    <section className="w-full px-4 md:px-8 lg:px-16 xl:px-20 py-20 md:py-28 relative overflow-hidden bg-background dark:bg-[#030303]">
       {/* Section Header */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-100px" }}
         transition={{ duration: 0.7, ease: [0.25, 0.4, 0.25, 1] }}
-        className="text-center mb-12 md:mb-16 relative z-10"
+        className="text-center mb-14 md:mb-16 relative z-10"
       >
-        <p className="text-sm uppercase tracking-[0.2em] text-indigo-400 mb-3 font-medium">
-          What&apos;s Next
+        <p className="font-mono text-xs uppercase tracking-[0.25em] text-indigo-600 dark:text-indigo-300/80 mb-3">
+          01 // What&apos;s Next
         </p>
-        <h2 className="text-3xl md:text-5xl font-bold text-foreground dark:text-white">
+        <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight text-foreground dark:text-white">
           Upcoming{" "}
-          <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-400 via-indigo-400 to-cyan-400">
+          <span className="font-editorial italic font-normal bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 via-foreground to-rose-500 dark:from-indigo-300 dark:via-white dark:to-rose-300">
             Events
           </span>
         </h2>
-        <p className="mt-4 text-sm md:text-base text-muted-foreground max-w-lg mx-auto">
+        <p className="mt-4 text-sm md:text-base text-muted-foreground dark:text-white/60 max-w-lg mx-auto">
           Stay updated with our next big gathering. Unforgettable moments await.
         </p>
       </motion.div>
@@ -149,21 +146,21 @@ const Event = () => {
       <div className="flex flex-wrap gap-8 justify-center w-full relative z-10">
         {loading && (
           <div className="flex flex-col items-center gap-4 py-16">
-            <div className="w-12 h-12 border-4 border-indigo-500/30 border-t-indigo-500 rounded-full animate-spin" />
-            <p className="text-sm text-muted-foreground">Loading events...</p>
+            <div className="w-10 h-10 border-2 border-black/15 dark:border-white/20 border-t-foreground dark:border-t-white rounded-full animate-spin" />
+            <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground dark:text-white/50">Loading events...</p>
           </div>
         )}
         {!loading && events.length === 0 && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="text-center py-16 max-w-md"
+            className="text-center py-16 max-w-md border border-black/10 dark:border-white/10 rounded-3xl bg-card dark:bg-[#0a0a0a] px-8"
           >
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500/10 to-violet-500/10 dark:from-indigo-500/20 dark:to-violet-500/20 flex items-center justify-center mx-auto mb-5">
-              <Sparkles className="h-7 w-7 text-indigo-400" />
+            <div className="w-14 h-14 rounded-2xl border border-black/10 dark:border-white/15 bg-black/[0.03] dark:bg-white/[0.04] flex items-center justify-center mx-auto mb-5">
+              <CalendarDays className="h-6 w-6 text-foreground/80 dark:text-white/80" />
             </div>
-            <p className="text-foreground dark:text-white font-semibold text-lg mb-2">No upcoming events</p>
-            <p className="text-sm text-muted-foreground">Check back soon for new announcements and exciting events!</p>
+            <p className="font-display text-foreground dark:text-white font-semibold text-lg mb-2">No upcoming events</p>
+            <p className="text-sm text-muted-foreground dark:text-white/55">Check back soon for new announcements and exciting events!</p>
           </motion.div>
         )}
         {events.map((event, index) => (
@@ -175,8 +172,8 @@ const Event = () => {
             transition={{ duration: 0.6, delay: index * 0.1 }}
             className="w-full max-w-xl"
           >
-            <div className="glass-card group">
-              <div className="glass-card-inner p-8 sm:p-10 flex flex-col items-center">
+            <div className="group rounded-3xl border border-black/10 dark:border-white/10 hover:border-indigo-400/40 dark:hover:border-indigo-300/30 bg-card dark:bg-[#0a0a0a] transition-colors duration-300 overflow-hidden">
+              <div className="p-8 sm:p-10 flex flex-col items-center">
                 {/* Event image */}
                 {(() => {
                   const imgUrl = event.images?.[0]?.asset?.url || event.image?.asset?.url;
@@ -199,13 +196,13 @@ const Event = () => {
 
                 {/* Tag */}
                 {event.tag && (
-                  <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase bg-indigo-100 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 mb-4">
+                  <span className="inline-flex items-center px-3.5 py-1 rounded-full font-mono text-[11px] uppercase tracking-[0.18em] border border-black/15 dark:border-white/15 bg-black/[0.04] dark:bg-white/[0.05] text-foreground/80 dark:text-white/80 mb-4">
                     {event.tag}
                   </span>
                 )}
 
                 {/* Title */}
-                <h3 className="text-2xl md:text-3xl font-bold text-foreground dark:text-white mb-2 tracking-tight text-center">
+                <h3 className="font-display text-2xl md:text-3xl font-bold text-foreground dark:text-white mb-2 tracking-tight text-center">
                   {event.title}
                 </h3>
 
@@ -243,13 +240,13 @@ const Event = () => {
                   if (isRegistered) {
                     return (
                       <div className="flex flex-wrap items-center justify-center gap-3">
-                        <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">
+                        <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-black/10 dark:bg-white/10 text-foreground dark:text-white border border-black/20 dark:border-white/25">
                           <Check className="w-3.5 h-3.5" />
-                          Registered ✓
+                          Registered
                         </span>
                         <button
                           onClick={() => router.push("/Dashboard")}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-indigo-500/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/25 transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-semibold bg-foreground dark:bg-white text-background dark:text-[#050505] hover:opacity-90 transition-colors cursor-pointer"
                         >
                           <Ticket className="h-3.5 w-3.5" />
                           <span>View Digital Pass</span>
@@ -259,7 +256,7 @@ const Event = () => {
                             href={event.registerLink}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-xs text-muted-foreground hover:text-foreground font-medium underline underline-offset-4"
+                            className="text-xs text-muted-foreground dark:text-white/60 hover:text-foreground dark:hover:text-white font-medium underline underline-offset-4"
                           >
                             External Form ↗
                           </a>
@@ -273,13 +270,13 @@ const Event = () => {
                       <div className="flex flex-col items-center gap-2">
                         <button
                           onClick={() => handleRegisterClick(event)}
-                          className="group/btn inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-semibold text-sm shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:from-indigo-500 hover:to-violet-500 transition-all duration-300 cursor-pointer active:scale-[0.98]"
+                          className="group/btn inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-foreground dark:bg-white text-background dark:text-[#050505] font-semibold text-sm hover:opacity-90 transition-all duration-300 cursor-pointer active:scale-[0.98]"
                         >
-                          <LogIn className="h-4 w-4 text-indigo-200" />
+                          <LogIn className="h-4 w-4" />
                           <span>Sign In to Register</span>
                           <ArrowRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
                         </button>
-                        <span className="text-[11px] text-muted-foreground font-mono">
+                        <span className="text-[11px] text-muted-foreground dark:text-white/45 font-mono">
                           Free sign-in required to issue admission pass
                         </span>
                       </div>
@@ -289,7 +286,7 @@ const Event = () => {
                   return (
                     <button
                       onClick={() => handleRegisterClick(event)}
-                      className="group/btn inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-semibold text-sm shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:from-indigo-500 hover:to-violet-500 transition-all duration-300 cursor-pointer active:scale-[0.98]"
+                      className="group/btn inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-foreground dark:bg-white text-background dark:text-[#050505] font-semibold text-sm hover:opacity-90 transition-all duration-300 cursor-pointer active:scale-[0.98]"
                     >
                       <Ticket className="h-4 w-4" />
                       <span>Register for Event</span>
