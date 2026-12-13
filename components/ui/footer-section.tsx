@@ -55,14 +55,12 @@ function Footerdemo() {
   }
 
   return (
-    <footer className="relative w-full max-w-full overflow-hidden border-t border-transparent bg-background text-foreground transition-colors duration-300 pb-24 md:pb-0">
-      {/* Gradient top border */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-indigo-500/50 to-transparent" />
-      <div className="container mx-auto px-4 py-12 md:px-6 lg:px-8">
+    <footer className="relative w-full max-w-full overflow-hidden border-t border-black/10 dark:border-white/10 bg-background dark:bg-[#030303] text-foreground dark:text-white transition-colors duration-300 pb-24 md:pb-0">
+      <div className="container mx-auto px-4 py-14 md:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="relative">
-            <h2 className="mb-4 text-3xl font-bold tracking-tight">Stay Connected</h2>
-            <p className="mb-6 text-muted-foreground">
+            <h2 className="font-display mb-4 text-3xl font-bold tracking-tight text-foreground dark:text-white">Stay Connected</h2>
+            <p className="mb-6 text-sm text-muted-foreground dark:text-white/60 leading-relaxed">
               If you are thinking or interested in joining the club or want to know more about us, connect with us by dropping your Email-ID with us. We will be glad to get in touch with you.
             </p>
             <form className="relative" onSubmit={handleNewsletterSubmit}>
@@ -71,30 +69,29 @@ function Footerdemo() {
                 placeholder="Enter your email"
                 value={newsletterEmail}
                 onChange={(e) => setNewsletterEmail(e.target.value)}
-                className="pr-12 backdrop-blur-sm"
+                className="pr-12 bg-card dark:bg-[#0a0a0a] border-black/15 dark:border-white/15 text-foreground dark:text-white placeholder:text-muted-foreground dark:placeholder:text-white/40 rounded-full"
                 required
               />
               <Button
                 type="submit"
                 size="icon"
                 disabled={newsletterStatus === "sending"}
-                className="absolute right-1 top-1 h-8 w-8 rounded-full bg-primary text-primary-foreground transition-transform hover:scale-105 disabled:opacity-60"
+                className="absolute right-1 top-1 h-7 w-7 rounded-full bg-foreground dark:bg-white text-background dark:text-[#050505] hover:opacity-90 transition-transform hover:scale-105 disabled:opacity-60"
               >
                 {newsletterStatus === "sending" ? (
-                  <div className="h-4 w-4 border-2 border-primary-foreground/30 border-t-primary-foreground rounded-full animate-spin" />
+                  <div className="h-3.5 w-3.5 border-2 border-current/30 border-t-current rounded-full animate-spin" />
                 ) : (
-                  <Send className="h-4 w-4" />
+                  <Send className="h-3.5 w-3.5" />
                 )}
                 <span className="sr-only">Subscribe</span>
               </Button>
             </form>
             {newsletterStatus === "success" && (
-              <p className="mt-2 text-xs text-emerald-600 dark:text-emerald-400 font-medium">🎉 Subscribed! Check your email for a welcome message.</p>
+              <p className="mt-2 text-xs text-foreground/80 dark:text-white/80 font-mono">Subscribed! Check your email for a welcome message.</p>
             )}
             {newsletterStatus === "error" && (
-              <p className="mt-2 text-xs text-red-600 dark:text-red-400 font-medium">Failed to subscribe. Please try again.</p>
+              <p className="mt-2 text-xs text-rose-500 dark:text-rose-400 font-mono">Failed to subscribe. Please try again.</p>
             )}
-            <div className="absolute -right-4 top-0 h-24 w-24 rounded-full bg-primary/10 blur-2xl hidden md:block" />
           </div>
           <div>
             <h3 className="mb-4 text-lg font-semibold">Quick Links</h3>
@@ -165,7 +162,7 @@ function Footerdemo() {
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="outline" size="icon" className="rounded-full hover:bg-gradient-to-br hover:from-purple-600 hover:to-pink-500 hover:text-white hover:border-pink-500 transition-all duration-300" asChild>
+                    <Button variant="outline" size="icon" className="rounded-full border-black/15 dark:border-white/15 bg-black/[0.03] dark:bg-white/[0.04] text-foreground dark:text-white hover:bg-foreground hover:text-background dark:hover:bg-white dark:hover:text-black transition-all duration-300" asChild>
                       <a href="https://www.instagram.com/codingjunction_uitbu/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
                         <Instagram className="h-4 w-4" />
                       </a>
@@ -179,7 +176,7 @@ function Footerdemo() {
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="outline" size="icon" className="rounded-full hover:bg-indigo-600 hover:text-white hover:border-indigo-600 transition-all duration-300" asChild>
+                    <Button variant="outline" size="icon" className="rounded-full border-black/15 dark:border-white/15 bg-black/[0.03] dark:bg-white/[0.04] text-foreground dark:text-white hover:bg-foreground hover:text-background dark:hover:bg-white dark:hover:text-black transition-all duration-300" asChild>
                       <a href="https://linkedin.com/company/coding-junction" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                         <Linkedin className="h-4 w-4" />
                       </a>
@@ -193,7 +190,7 @@ function Footerdemo() {
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="outline" size="icon" className="rounded-full hover:bg-gray-900 hover:text-white hover:border-gray-900 dark:hover:bg-white dark:hover:text-black transition-all duration-300" asChild>
+                    <Button variant="outline" size="icon" className="rounded-full border-black/15 dark:border-white/15 bg-black/[0.03] dark:bg-white/[0.04] text-foreground dark:text-white hover:bg-foreground hover:text-background dark:hover:bg-white dark:hover:text-black transition-all duration-300" asChild>
                       <a href="https://github.com/Coding-Junction" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                         <Github className="h-4 w-4" />
                       </a>

@@ -48,25 +48,25 @@ const missionPoints = [
 
 function Feature() {
   return (
-    <section className="w-full max-w-full overflow-hidden px-4 md:px-8 lg:px-16 xl:px-20 py-16 md:py-24">
+    <section className="w-full max-w-full overflow-hidden px-4 md:px-8 lg:px-16 xl:px-20 py-20 md:py-28 bg-background dark:bg-[#030303]">
       {/* Section Header */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-100px" }}
         transition={{ duration: 0.7, ease: [0.25, 0.4, 0.25, 1] }}
-        className="text-center mb-12 md:mb-16"
+        className="text-center mb-14 md:mb-16"
       >
-        <p className="text-sm uppercase tracking-[0.2em] text-indigo-400 mb-3 font-medium">
-          About Us
+        <p className="font-mono text-xs uppercase tracking-[0.25em] text-indigo-600 dark:text-indigo-300/80 mb-3">
+          07 // About Us
         </p>
-        <h2 className="text-3xl md:text-5xl font-bold text-foreground dark:text-white">
+        <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight text-foreground dark:text-white">
           Our{" "}
-          <span className="bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 via-cyan-400 to-blue-400">
+          <span className="font-editorial italic font-normal bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 via-foreground to-rose-500 dark:from-indigo-300 dark:via-white dark:to-rose-300">
             Vision
           </span>
         </h2>
-        <p className="mt-4 text-sm md:text-base text-muted-foreground max-w-lg mx-auto">
+        <p className="mt-4 text-sm md:text-base text-muted-foreground dark:text-white/60 max-w-lg mx-auto">
           Building a vibrant community where students learn, create, and innovate together.
         </p>
       </motion.div>
@@ -115,7 +115,7 @@ function Feature() {
             <div className="pt-2">
               <Link
                 href="/Team"
-                className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-semibold text-sm shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/30 hover:from-emerald-500 hover:to-teal-500 transition-all duration-300"
+                className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-foreground dark:bg-white text-background dark:text-[#050505] font-semibold text-sm hover:opacity-90 transition-all duration-300"
               >
                 Meet Our Team
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -166,9 +166,9 @@ function Feature() {
             transition={{ duration: 0.6 }}
             className="text-center mb-10"
           >
-            <h3 className="text-2xl md:text-3xl font-bold text-foreground dark:text-white">
+            <h3 className="font-display text-2xl md:text-3xl font-bold text-foreground dark:text-white">
               Our{" "}
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-cyan-400">
+              <span className="font-editorial italic font-normal text-foreground/90 dark:text-white/90">
                 Mission
               </span>
             </h3>
@@ -188,25 +188,19 @@ function Feature() {
                     delay: index * 0.1,
                     ease: [0.25, 0.4, 0.25, 1],
                   }}
-                  className="group glass-card"
+                  className="group rounded-2xl border border-black/10 dark:border-white/10 hover:border-indigo-400/40 dark:hover:border-indigo-300/30 bg-card dark:bg-[#0a0a0a] p-6 md:p-7 flex flex-col items-center text-center gap-4 transition-colors duration-300"
                 >
-                  <div className="glass-card-inner p-6 md:p-7 flex flex-col items-center text-center gap-4">
-                    {/* Icon */}
-                    <div
-                      className={`w-12 h-12 rounded-xl flex items-center justify-center bg-gradient-to-br ${point.gradient} shadow-lg transition-transform duration-300 group-hover:scale-110`}
-                    >
-                      <Icon className="h-5 w-5 text-white" />
-                    </div>
+                  <div className="w-11 h-11 rounded-xl border border-black/10 dark:border-white/15 bg-black/[0.03] dark:bg-white/[0.04] flex items-center justify-center text-indigo-600 dark:text-indigo-200 group-hover:bg-gradient-to-br group-hover:from-indigo-400 group-hover:to-rose-400 group-hover:text-white dark:group-hover:text-[#050505] group-hover:border-transparent transition-colors duration-300">
+                    <Icon className="h-5 w-5" />
+                  </div>
 
-                    {/* Content */}
-                    <div>
-                      <h4 className="text-base font-semibold text-foreground dark:text-white mb-1">
-                        {point.title}
-                      </h4>
-                      <p className="text-sm text-muted-foreground leading-relaxed">
-                        {point.description}
-                      </p>
-                    </div>
+                  <div>
+                    <h4 className="font-display text-base font-semibold text-foreground dark:text-white mb-1">
+                      {point.title}
+                    </h4>
+                    <p className="text-sm text-muted-foreground dark:text-white/55 leading-relaxed">
+                      {point.description}
+                    </p>
                   </div>
                 </motion.div>
               );

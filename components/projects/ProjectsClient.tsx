@@ -68,35 +68,32 @@ const ProjectsClient = () => {
   });
 
   return (
-    <div className="w-full min-h-screen">
+    <div className="w-full min-h-screen bg-background dark:bg-[#030303]">
       {/* Hero */}
       <section className="relative w-full px-4 md:px-8 lg:px-16 xl:px-20 pt-28 pb-16 md:pt-36 md:pb-20 overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-gradient-to-b from-violet-500/8 dark:from-violet-500/15 to-transparent rounded-full blur-3xl pointer-events-none" />
-
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
           className="text-center relative z-10 max-w-3xl mx-auto"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-600 dark:text-violet-400 text-xs font-semibold uppercase tracking-wider mb-5">
-            <Code2 className="w-3.5 h-3.5" />
+          <p className="font-mono text-xs uppercase tracking-[0.25em] text-indigo-600 dark:text-indigo-300/80 mb-4">
             Community Project Showcase
-          </div>
-          <h1 className="text-4xl md:text-6xl font-extrabold text-foreground dark:text-white tracking-tight mb-4">
+          </p>
+          <h1 className="font-display text-4xl md:text-6xl font-bold text-foreground dark:text-white tracking-tight mb-4">
             Built by{" "}
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-400 via-purple-400 to-pink-400">
+            <span className="font-editorial italic font-normal bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 via-foreground to-rose-500 dark:from-indigo-300 dark:via-white dark:to-rose-300">
               Community Members
             </span>
           </h1>
-          <p className="text-muted-foreground text-sm md:text-base max-w-xl mx-auto mb-6">
+          <p className="text-muted-foreground dark:text-white/60 text-sm md:text-base max-w-xl mx-auto mb-6">
             Explore applications, machine learning models, and open source projects built by UIT Burdwan students & Coding Junction developers.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3 mb-8">
             <Link
               href="/Dashboard?tab=projects"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 text-white font-semibold text-xs shadow-lg shadow-violet-500/25 hover:shadow-violet-500/40 hover:scale-[1.02] transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-foreground dark:bg-white text-background dark:text-[#050505] font-semibold text-xs hover:opacity-90 transition-all cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               Showcase Your Project
@@ -105,7 +102,7 @@ const ProjectsClient = () => {
               href="https://github.com/Coding-Junction"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#0c0d14] text-xs font-semibold text-foreground dark:text-white hover:border-violet-500/40 transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-black/15 dark:border-white/15 bg-black/[0.03] dark:bg-white/[0.04] text-xs font-semibold text-foreground dark:text-white hover:border-black/30 dark:hover:border-white/30 transition-colors"
             >
               <Github className="w-3.5 h-3.5" />
               GitHub Organization
@@ -114,13 +111,13 @@ const ProjectsClient = () => {
 
           {/* Search */}
           <div className="max-w-md mx-auto relative">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground dark:text-white/45" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search projects, technologies, or authors..."
-              className="w-full pl-11 pr-4 py-3 rounded-xl bg-white dark:bg-[#0c0d14] border border-black/[0.08] dark:border-white/[0.08] text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-violet-500/30 focus:border-violet-500/30 transition-all"
+              className="w-full pl-11 pr-4 py-3 rounded-full bg-card dark:bg-[#0a0a0a] border border-black/15 dark:border-white/15 text-sm text-foreground dark:text-white placeholder:text-muted-foreground dark:placeholder:text-white/40 focus:outline-none focus:border-black/35 dark:focus:border-white/35 transition-all"
             />
           </div>
         </motion.div>
@@ -135,10 +132,10 @@ const ProjectsClient = () => {
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
+                className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
                   activeCategory === cat
-                    ? "bg-violet-500 text-white shadow-lg shadow-violet-500/25"
-                    : "bg-black/[0.04] dark:bg-white/[0.04] text-muted-foreground hover:text-foreground hover:bg-black/[0.08] dark:hover:bg-white/[0.08]"
+                    ? "bg-foreground dark:bg-white text-background dark:text-[#050505]"
+                    : "bg-black/[0.03] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 text-muted-foreground dark:text-white/65 hover:text-foreground dark:hover:text-white hover:border-black/25 dark:hover:border-white/25"
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -162,20 +159,20 @@ const ProjectsClient = () => {
               animate={{ opacity: 1 }}
               className="text-center py-24"
             >
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-500/10 to-purple-500/10 dark:from-violet-500/20 dark:to-purple-500/20 flex items-center justify-center mx-auto mb-5">
-                <Sparkles className="h-7 w-7 text-violet-400" />
+              <div className="w-14 h-14 rounded-2xl border border-black/10 dark:border-white/15 bg-black/[0.03] dark:bg-white/[0.04] flex items-center justify-center mx-auto mb-5">
+                <Code2 className="h-6 w-6 text-foreground/80 dark:text-white/80" />
               </div>
-              <p className="text-foreground dark:text-white font-semibold text-lg mb-2">
+              <p className="font-display text-foreground dark:text-white font-semibold text-lg mb-2">
                 {projects.length === 0 ? "No projects showcased yet" : "No matching projects"}
               </p>
-              <p className="text-sm text-muted-foreground mb-6 max-w-md mx-auto">
+              <p className="text-sm text-muted-foreground dark:text-white/55 mb-6 max-w-md mx-auto">
                 {projects.length === 0
                   ? "Be the first member to showcase a project on Coding Junction! Submit your build from your dashboard."
                   : "Try adjusting your search query or domain category filter."}
               </p>
               <Link
                 href="/Dashboard?tab=projects"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 text-white text-xs font-semibold hover:from-violet-500 hover:to-indigo-500 transition-all shadow-lg shadow-violet-500/25"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-foreground dark:bg-white text-background dark:text-[#050505] text-xs font-semibold hover:opacity-90 transition-all"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Showcase Your Project
@@ -193,11 +190,11 @@ const ProjectsClient = () => {
                     exit={{ opacity: 0, scale: 0.95 }}
                     transition={{ duration: 0.4, delay: index * 0.05 }}
                   >
-                    <div className="glass-card group h-full">
-                      <div className="glass-card-inner p-0 h-full flex flex-col justify-between">
+                    <div className="rounded-2xl border border-black/10 dark:border-white/10 hover:border-indigo-400/40 dark:hover:border-indigo-300/35 bg-card dark:bg-[#0a0a0a] transition-colors duration-300 group h-full overflow-hidden">
+                      <div className="p-0 h-full flex flex-col justify-between">
                         <div>
                           {/* Project Image */}
-                          <div className="w-full h-44 bg-gradient-to-br from-violet-500/10 via-purple-500/5 to-pink-500/10 dark:from-violet-500/20 dark:via-purple-500/10 dark:to-pink-500/20 rounded-t-2xl relative overflow-hidden">
+                          <div className="w-full h-44 bg-black/[0.03] dark:bg-white/[0.03] relative overflow-hidden">
                             {project.image ? (
                               <Image
                                 src={project.image}
@@ -207,18 +204,18 @@ const ProjectsClient = () => {
                                 className="object-cover group-hover:scale-105 transition-transform duration-500"
                               />
                             ) : (
-                              <div className="w-full h-full flex items-center justify-center text-muted-foreground">
-                                <Code2 className="w-10 h-10 opacity-30" />
+                              <div className="w-full h-full flex items-center justify-center text-muted-foreground dark:text-white/30">
+                                <Code2 className="w-10 h-10 opacity-40" />
                               </div>
                             )}
 
                             {/* Badges Overlay */}
                             <div className="absolute top-3 inset-x-3 flex items-center justify-between z-10 pointer-events-none">
-                              <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-black/70 backdrop-blur-md text-white">
+                              <span className="font-mono text-[10px] uppercase font-semibold tracking-wider px-2.5 py-0.5 rounded-full bg-black/75 backdrop-blur-md text-white border border-white/15">
                                 {project.category}
                               </span>
                               {project.featured && (
-                                <span className="text-[9px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-amber-500/90 text-white flex items-center gap-1 shadow-sm">
+                                <span className="font-mono text-[9px] uppercase font-semibold tracking-wider px-2.5 py-0.5 rounded-full bg-white text-[#050505] flex items-center gap-1 shadow-sm">
                                   <Star className="w-2.5 h-2.5 fill-current" />
                                   Featured
                                 </span>
@@ -229,12 +226,12 @@ const ProjectsClient = () => {
                           {/* Content */}
                           <div className="p-5">
                             {/* Title */}
-                            <h3 className="text-base md:text-lg font-bold text-foreground dark:text-white mb-2 group-hover:text-violet-500 transition-colors line-clamp-1">
+                            <h3 className="font-display text-base md:text-lg font-bold text-foreground dark:text-white mb-2 group-hover:text-indigo-500 dark:group-hover:text-indigo-200 transition-colors line-clamp-1">
                               {project.title}
                             </h3>
 
                             {/* Description */}
-                            <p className="text-xs text-muted-foreground leading-relaxed line-clamp-3 mb-4">
+                            <p className="text-xs text-muted-foreground dark:text-white/55 leading-relaxed line-clamp-3 mb-4">
                               {project.description}
                             </p>
 
@@ -243,13 +240,13 @@ const ProjectsClient = () => {
                               {project.techStack.slice(0, 4).map((tech) => (
                                 <span
                                   key={tech}
-                                  className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-black/[0.04] dark:bg-white/[0.06] text-muted-foreground"
+                                  className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-black/[0.04] dark:bg-white/[0.06] text-muted-foreground dark:text-white/60"
                                 >
                                   {tech}
                                 </span>
                               ))}
                               {project.techStack.length > 4 && (
-                                <span className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-black/[0.04] dark:bg-white/[0.06] text-muted-foreground">
+                                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-black/[0.04] dark:bg-white/[0.06] text-muted-foreground dark:text-white/60">
                                   +{project.techStack.length - 4}
                                 </span>
                               )}
@@ -258,7 +255,7 @@ const ProjectsClient = () => {
                         </div>
 
                         {/* Footer */}
-                        <div className="px-5 pb-5 pt-3 border-t border-black/[0.06] dark:border-white/[0.06] flex items-center justify-between">
+                        <div className="px-5 pb-5 pt-3 border-t border-black/10 dark:border-white/10 flex items-center justify-between">
                           <div className="flex items-center gap-2 min-w-0">
                             {project.authorAvatar ? (
                               <Image
@@ -270,14 +267,14 @@ const ProjectsClient = () => {
                                 className="rounded-full bg-black/10 flex-shrink-0"
                               />
                             ) : (
-                              <Users className="w-3.5 h-3.5 text-muted-foreground flex-shrink-0" />
+                              <Users className="w-3.5 h-3.5 text-muted-foreground dark:text-white/50 flex-shrink-0" />
                             )}
                             <div className="min-w-0">
                               <p className="text-[11px] font-medium text-foreground dark:text-white truncate">
                                 {project.author}
                               </p>
                               {project.authorCollege && (
-                                <p className="text-[9px] text-muted-foreground truncate">
+                                <p className="font-mono text-[9px] text-muted-foreground dark:text-white/45 truncate">
                                   {project.authorCollege}
                                 </p>
                               )}
@@ -290,7 +287,7 @@ const ProjectsClient = () => {
                                 href={project.github}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="w-7 h-7 rounded-lg flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-all"
+                                className="w-7 h-7 rounded-full flex items-center justify-center text-muted-foreground dark:text-white/50 hover:text-foreground dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-all"
                                 aria-label="GitHub"
                               >
                                 <Github className="w-3.5 h-3.5" />
@@ -301,7 +298,7 @@ const ProjectsClient = () => {
                                 href={project.liveUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="w-7 h-7 rounded-lg flex items-center justify-center text-muted-foreground hover:text-violet-500 hover:bg-violet-500/10 transition-all"
+                                className="w-7 h-7 rounded-full flex items-center justify-center text-muted-foreground dark:text-white/50 hover:text-foreground dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-all"
                                 aria-label="Live Demo"
                               >
                                 <ExternalLink className="w-3.5 h-3.5" />

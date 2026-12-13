@@ -29,19 +29,21 @@ export default function SignInPage() {
   return (
     <>
       <SignedOut>
-        <div className="flex flex-col items-center justify-center min-h-screen p-4 sm:p-6 bg-gradient-to-b from-background via-background/95 to-background">
+        <div className="flex flex-col items-center justify-center min-h-screen p-4 sm:p-6 bg-background dark:bg-[#030303]">
           {/* Header Brand */}
           <div className="text-center mb-6 max-w-sm">
             <Link href="/" className="inline-flex items-center gap-2 mb-3">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-500 to-violet-500 flex items-center justify-center text-white font-bold shadow-md shadow-indigo-500/20">
-                <Sparkles className="w-5 h-5" />
-              </div>
-              <span className="font-bold text-lg text-foreground dark:text-white">Coding Junction</span>
+              <span className="font-mono text-xs uppercase tracking-[0.25em] text-indigo-600 dark:text-indigo-300/80">
+                Coding Junction
+              </span>
             </Link>
-            <h1 className="text-2xl font-extrabold text-foreground dark:text-white tracking-tight">
-              Welcome to Portal
+            <h1 className="font-display text-3xl font-bold text-foreground dark:text-white tracking-tight">
+              Welcome to{" "}
+              <span className="font-editorial italic font-normal bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 via-foreground to-rose-500 dark:from-indigo-300 dark:via-white dark:to-rose-300">
+                Portal
+              </span>
             </h1>
-            <p className="text-xs text-muted-foreground mt-1">
+            <p className="text-xs text-muted-foreground dark:text-white/60 mt-1.5">
               Sign in to access your student dashboard, event passes, and certificates.
             </p>
           </div>

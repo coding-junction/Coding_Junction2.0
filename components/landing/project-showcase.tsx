@@ -42,25 +42,21 @@ export default function ProjectShowcase() {
   }, []);
 
   return (
-    <section className="relative w-full px-4 md:px-8 lg:px-16 xl:px-20 py-20 md:py-28 overflow-hidden">
-      {/* Background ambient glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-gradient-to-r from-indigo-500/10 via-purple-500/10 to-pink-500/10 rounded-full blur-3xl pointer-events-none" />
-
+    <section className="relative w-full px-4 md:px-8 lg:px-16 xl:px-20 py-20 md:py-28 overflow-hidden bg-background dark:bg-[#030303]">
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-xs font-semibold uppercase tracking-wider mb-3">
-              <Sparkles className="w-3.5 h-3.5" />
-              Community Creations
-            </div>
-            <h2 className="text-3xl md:text-5xl font-extrabold text-foreground dark:text-white tracking-tight">
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-indigo-600 dark:text-indigo-300/80 mb-3">
+              04 // Community Creations
+            </p>
+            <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground dark:text-white tracking-tight">
               Featured{" "}
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500">
+              <span className="font-editorial italic font-normal bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 via-foreground to-rose-500 dark:from-indigo-300 dark:via-white dark:to-rose-300">
                 Projects
               </span>
             </h2>
-            <p className="text-sm md:text-base text-muted-foreground mt-2 max-w-xl">
+            <p className="text-sm md:text-base text-muted-foreground dark:text-white/60 mt-3 max-w-xl">
               Real projects built by UIT Burdwan students & Coding Junction members. Built in hackathons, workshops, and open-source sprints.
             </p>
           </div>
@@ -68,14 +64,14 @@ export default function ProjectShowcase() {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/Dashboard?tab=projects"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-xs font-semibold shadow-lg shadow-indigo-500/20 hover:scale-[1.02] transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-foreground dark:bg-white text-background dark:text-[#050505] text-xs font-semibold hover:opacity-90 transition-all cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               Showcase Your Project
             </Link>
             <Link
               href="/Projects"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-white/70 dark:bg-[#0c0d14]/70 backdrop-blur-md text-xs font-semibold text-foreground dark:text-white hover:border-indigo-500/40 transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-black/15 dark:border-white/15 bg-black/[0.03] dark:bg-white/[0.04] text-xs font-semibold text-foreground dark:text-white hover:border-black/30 dark:hover:border-white/30 transition-colors"
             >
               View All Projects
               <ArrowRight className="w-3.5 h-3.5" />
@@ -85,23 +81,23 @@ export default function ProjectShowcase() {
 
         {/* Projects Grid or Empty State */}
         {loading ? (
-          <div className="py-16 text-center text-sm text-muted-foreground">
+          <div className="py-16 text-center font-mono text-xs uppercase tracking-widest text-muted-foreground dark:text-white/50">
             Loading showcase...
           </div>
         ) : projects.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-indigo-500/30 bg-gradient-to-br from-indigo-500/5 via-violet-500/5 to-transparent p-12 text-center">
-            <div className="w-16 h-16 rounded-2xl bg-indigo-500/10 flex items-center justify-center mx-auto mb-4">
-              <Code2 className="w-8 h-8 text-indigo-500" />
+          <div className="rounded-3xl border border-dashed border-black/15 dark:border-white/15 bg-card dark:bg-[#0a0a0a] p-12 text-center">
+            <div className="w-14 h-14 rounded-2xl border border-black/10 dark:border-white/15 bg-black/[0.03] dark:bg-white/[0.04] flex items-center justify-center mx-auto mb-4">
+              <Code2 className="w-7 h-7 text-foreground/80 dark:text-white/80" />
             </div>
-            <h3 className="text-lg font-bold text-foreground dark:text-white mb-2">
-              Be the First to Showcase a Project! 🚀
+            <h3 className="font-display text-lg font-bold text-foreground dark:text-white mb-2">
+              Be the First to Showcase a Project!
             </h3>
-            <p className="text-xs md:text-sm text-muted-foreground max-w-md mx-auto mb-6 leading-relaxed">
+            <p className="text-xs md:text-sm text-muted-foreground dark:text-white/55 max-w-md mx-auto mb-6 leading-relaxed">
               Have you built something cool during a hackathon, college semester, or personal exploration? Submit your project from your dashboard to get featured right here!
             </p>
             <Link
               href="/Dashboard?tab=projects"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-xs font-semibold shadow-lg shadow-indigo-500/20 hover:scale-[1.02] transition-all"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-foreground dark:bg-white text-background dark:text-[#050505] text-xs font-semibold hover:opacity-90 transition-all"
             >
               <Plus className="w-4 h-4" />
               Showcase Your Project
@@ -116,11 +112,11 @@ export default function ProjectShowcase() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="group rounded-2xl border border-black/[0.08] dark:border-white/[0.08] bg-white/80 dark:bg-[#0c0d14]/80 backdrop-blur-xl overflow-hidden shadow-sm hover:shadow-xl hover:border-indigo-500/30 transition-all duration-300 flex flex-col justify-between"
+                className="group rounded-2xl border border-black/10 dark:border-white/10 hover:border-indigo-400/40 dark:hover:border-indigo-300/30 bg-card dark:bg-[#0a0a0a] overflow-hidden transition-colors duration-300 flex flex-col justify-between"
               >
                 <div>
                   {/* Image */}
-                  <div className="relative h-44 w-full bg-gradient-to-br from-indigo-500/10 via-purple-500/5 to-pink-500/10 overflow-hidden">
+                  <div className="relative h-44 w-full bg-black/[0.03] dark:bg-white/[0.03] overflow-hidden">
                     {proj.image ? (
                       <Image
                         src={proj.image}
@@ -141,7 +137,7 @@ export default function ProjectShowcase() {
 
                   {/* Content */}
                   <div className="p-5">
-                    <h3 className="font-bold text-base text-foreground dark:text-white group-hover:text-indigo-500 transition-colors line-clamp-1 mb-2">
+                    <h3 className="font-display font-bold text-base text-foreground dark:text-white group-hover:text-indigo-500 dark:group-hover:text-white/80 transition-colors line-clamp-1 mb-2">
                       {proj.title}
                     </h3>
                     <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed mb-4">
@@ -168,7 +164,7 @@ export default function ProjectShowcase() {
                 {/* Footer */}
                 <div className="px-5 pb-5 pt-3 border-t border-black/[0.06] dark:border-white/[0.06] flex items-center justify-between">
                   <div className="flex items-center gap-2 min-w-0">
-                    <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-indigo-500 to-violet-500 flex items-center justify-center text-[10px] text-white font-bold flex-shrink-0">
+                    <div className="w-6 h-6 rounded-full border border-white/20 bg-white/10 flex items-center justify-center text-[10px] text-white font-bold flex-shrink-0">
                       {proj.author[0] || "U"}
                     </div>
                     <div className="min-w-0">
@@ -198,7 +194,7 @@ export default function ProjectShowcase() {
                         href={proj.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-1.5 rounded-lg text-muted-foreground hover:text-indigo-500 hover:bg-indigo-500/10 transition-colors"
+                        className="p-1.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 transition-colors"
                         title="Live Demo"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
