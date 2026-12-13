@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { SignedIn, SignedOut, SignIn, useAuth } from "@clerk/nextjs";
+import { Show, SignIn, useAuth } from "@clerk/nextjs";
 import { Sparkles, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 
@@ -28,7 +28,7 @@ export default function SignInPage() {
 
   return (
     <>
-      <SignedOut>
+      <Show when="signed-out">
         <div className="flex flex-col items-center justify-center min-h-screen p-4 sm:p-6 bg-background dark:bg-[#030303]">
           {/* Header Brand */}
           <div className="text-center mb-6 max-w-sm">
@@ -63,13 +63,13 @@ export default function SignInPage() {
             <span>Mobile app profiles &amp; event certificates sync automatically</span>
           </div>
         </div>
-      </SignedOut>
+      </Show>
 
-      <SignedIn>
+      <Show when="signed-in">
         <div className="flex items-center justify-center min-h-screen">
           <p className="text-muted-foreground animate-pulse text-sm">Redirecting to Dashboard...</p>
         </div>
-      </SignedIn>
+      </Show>
     </>
   );
 }

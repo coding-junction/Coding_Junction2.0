@@ -9,9 +9,8 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "@clerk/backend": "^1.34.0",
-    "@clerk/nextjs": "^6.39.5",
-    "@clerk/shared": "^2.22.1",
+    "@clerk/backend": "^3.39.0",
+    "@clerk/nextjs": "^7.15.0",
     "@portabletext/react": "^3.2.1",
     "@radix-ui/react-avatar": "^1.1.3",
     "@radix-ui/react-checkbox": "^1.1.4",

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { SignedIn, SignedOut, SignUp, useAuth } from '@clerk/nextjs';
+import { Show, SignUp, useAuth } from '@clerk/nextjs';
 
 export default function SignUpPage() {
   const router = useRouter();
@@ -15,16 +15,16 @@ export default function SignUpPage() {
 
   return (
     <>
-      <SignedOut>
+      <Show when="signed-out">
         <div className="flex items-center justify-center min-h-screen">
           <SignUp routing="hash" fallbackRedirectUrl="/Dashboard" forceRedirectUrl="/Dashboard" />
         </div>
-      </SignedOut>
-      <SignedIn>
+      </Show>
+      <Show when="signed-in">
         <div className="flex items-center justify-center min-h-screen">
           <p className="text-muted-foreground animate-pulse text-sm">Redirecting to Dashboard...</p>
         </div>
-      </SignedIn>
+      </Show>
     </>
   );
 }
