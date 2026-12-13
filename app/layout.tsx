@@ -121,7 +121,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <ClerkProvider>
+          <ClerkProvider afterSignOutUrl="/">
             <SplashScreen />
             <CommandPaletteWrapper />
             <CjTerminal />

@@ -12,7 +12,7 @@ import {
   ShieldCheck, ShieldAlert, Building2, CheckCircle2, Ticket, Check, CalendarPlus,
   Lock, Hash
 } from "lucide-react";
-import { SignedIn, UserButton, useUser } from "@clerk/nextjs";
+import { Show, UserButton, useUser } from "@clerk/nextjs";
 import { sanity } from "@/lib/sanity";
 import { motion, AnimatePresence } from "motion/react";
 import { CertificatesTab } from "@/components/dashboard/CertificatesTab";
@@ -132,9 +132,9 @@ function DashboardSidebarNav({
 
       {/* User Section at Bottom of Sidebar */}
       <div className={`pt-3 border-t border-black/[0.06] dark:border-white/[0.06] flex items-center ${open ? "gap-3 px-1" : "justify-center"}`}>
-        <SignedIn>
-          <UserButton afterSignOutUrl="/" />
-        </SignedIn>
+        <Show when="signed-in">
+          <UserButton />
+        </Show>
         {open && isLoaded && user && (
           <div className="flex flex-col min-w-0 flex-1">
             <span className="text-xs font-semibold text-foreground dark:text-white truncate">
@@ -409,11 +409,11 @@ const DashboardMain = () => {
               onNavigateTab={(tab) => setActiveTab(tab as TabKey)}
             />
 
-            <SignedIn>
+            <Show when="signed-in">
               <div className="p-0.5 rounded-full border border-black/[0.08] dark:border-white/[0.08]">
-                <UserButton afterSignOutUrl="/" />
+                <UserButton />
               </div>
-            </SignedIn>
+            </Show>
           </div>
         </div>
 
