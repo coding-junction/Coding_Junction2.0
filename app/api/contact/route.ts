@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
     // Send notification to the CJ team
     await resend.emails.send({
       from: fromAddress,
-      to: "ranadebsaha@coding-junction.in",
+      to: "contact@coding-junction.tech",
       replyTo: email,
       subject: `[Contact Form] ${subject}`,
       html: `

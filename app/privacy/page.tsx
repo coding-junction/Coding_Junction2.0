@@ -207,8 +207,8 @@ export default function PrivacyPolicy() {
               ]} />
               <p className="mt-3">
                 To exercise any of these rights, contact us at{" "}
-                <a href="mailto:ranadebsaha@coding-junction.in" className="text-indigo-500 dark:text-indigo-400 hover:underline font-semibold">
-                  ranadebsaha@coding-junction.in
+                <a href="mailto:privacy@coding-junction.tech" className="text-indigo-500 dark:text-indigo-400 hover:underline font-semibold">
+                  privacy@coding-junction.tech
                 </a>.
               </p>
             </PolicyCard>
@@ -247,8 +247,8 @@ export default function PrivacyPolicy() {
                 <p className="text-sm">Purba Bardhaman, West Bengal, India</p>
                 <p className="text-sm mt-2">
                   Email:{" "}
-                  <a href="mailto:ranadebsaha@coding-junction.in" className="text-indigo-500 dark:text-indigo-400 hover:underline font-semibold">
-                    ranadebsaha@coding-junction.in
+                  <a href="mailto:privacy@coding-junction.tech" className="text-indigo-500 dark:text-indigo-400 hover:underline font-semibold">
+                    privacy@coding-junction.tech
                   </a>
                 </p>
               </div>

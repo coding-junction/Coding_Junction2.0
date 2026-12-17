@@ -442,8 +442,8 @@ export default function CookieSettings() {
                   <p className="text-sm">Purba Bardhaman, West Bengal, India</p>
                   <p className="text-sm mt-2">
                     Email:{" "}
-                    <a href="mailto:ranadebsaha@coding-junction.in" className="text-amber-600 dark:text-amber-400 hover:underline font-semibold">
-                      ranadebsaha@coding-junction.in
+                    <a href="mailto:privacy@coding-junction.tech" className="text-amber-600 dark:text-amber-400 hover:underline font-semibold">
+                      privacy@coding-junction.tech
                     </a>
                   </p>
                 </div>

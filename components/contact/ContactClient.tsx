@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { motion } from "motion/react";
 import {
-  Send, Mail, MapPin, Phone, MessageCircle,
+  Send, MapPin, Phone, MessageCircle,
   Github, Instagram, Linkedin, CheckCircle2, AlertCircle,
   Building2, Clock, Globe
 } from "lucide-react";
@@ -42,14 +42,16 @@ const ContactClient = () => {
     }
   };
 
+  const emailContacts = [
+    { label: "General enquiries", address: "hello@coding-junction.tech" },
+    { label: "Website and other enquiries", address: "contact@coding-junction.tech" },
+    { label: "Member support", address: "members@coding-junction.tech" },
+    { label: "Events", address: "events@coding-junction.tech" },
+    { label: "Partnerships", address: "partnerships@coding-junction.tech" },
+    { label: "Privacy requests", address: "privacy@coding-junction.tech" },
+  ];
+
   const contactInfo = [
-    {
-      icon: Mail,
-      label: "Email",
-      value: "ranadebsaha@coding-junction.in",
-      href: "mailto:ranadebsaha@coding-junction.in",
-      gradient: "from-blue-500 to-cyan-400",
-    },
     {
       icon: MapPin,
       label: "Location",
@@ -124,6 +126,28 @@ const ContactClient = () => {
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-8">
           {/* Left: Info + Socials */}
           <div className="lg:col-span-2 space-y-4">
+            <div className="glass-card">
+              <div className="glass-card-inner p-5">
+                <p className="text-xs uppercase tracking-wider text-muted-foreground font-semibold mb-3">
+                  Email Us
+                </p>
+                <div className="space-y-3">
+                  {emailContacts.map(({ label, address }) => (
+                    <div key={address}>
+                      <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold mb-0.5">
+                        {label}
+                      </p>
+                      <a
+                        href={`mailto:${address}`}
+                        className="text-sm font-medium text-foreground dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors break-all"
+                      >
+                        {address}
+                      </a>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
             {contactInfo.map((item, index) => {
               const Icon = item.icon;
               return (

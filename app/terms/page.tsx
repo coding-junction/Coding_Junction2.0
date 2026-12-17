@@ -245,8 +245,8 @@ export default function TermsOfService() {
                 <p className="text-sm">Purba Bardhaman, West Bengal, India</p>
                 <p className="text-sm mt-2">
                   Email:{" "}
-                  <a href="mailto:ranadebsaha@coding-junction.in" className="text-cyan-600 dark:text-cyan-400 hover:underline font-semibold">
-                    ranadebsaha@coding-junction.in
+                  <a href="mailto:contact@coding-junction.tech" className="text-cyan-600 dark:text-cyan-400 hover:underline font-semibold">
+                    contact@coding-junction.tech
                   </a>
                 </p>
               </div>

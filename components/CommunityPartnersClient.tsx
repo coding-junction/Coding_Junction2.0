@@ -184,8 +184,8 @@ export default function CommunityPartnersClient({ isStandalonePage = false }: { 
             a stronger tech ecosystem together.
           </p>
           <Button
-            className="rounded-full bg-foreground dark:bg-white text-background dark:text-[#050505] hover:opacity-90 border-0 font-semibold px-6"
-            onClick={() => window.open('mailto:ranadebsaha@coding-junction.in', '_blank')}
+            className="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white border-0 font-semibold shadow-lg shadow-emerald-500/20"
+            onClick={() => window.open('mailto:partnerships@coding-junction.tech', '_blank')}
           >
             <Mail className="mr-2 h-4 w-4" />
             Become a Partner

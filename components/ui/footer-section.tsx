@@ -150,8 +150,8 @@ function Footerdemo() {
               <p>Purba Bardhaman, West Bengal, India</p>
               <p>
                 Email:{" "}
-                <a href="mailto:ranadebsaha@coding-junction.in" className="text-foreground hover:text-indigo-500 transition-colors">
-                  ranadebsaha@coding-junction.in
+                <a href="mailto:hello@coding-junction.tech" className="text-foreground hover:text-indigo-500 transition-colors">
+                  hello@coding-junction.tech
                 </a>
               </p>
             </address>
