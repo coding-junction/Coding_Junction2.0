@@ -35,6 +35,12 @@
       "name": "Gen 4",
       "des": "4th Generation who will grow our club positivly",
       "link": "#"
+    },
+    {
+      "key": 6,
+      "name": "Gen 5",
+      "des": "5th Generation who will grow our club positively",
+      "link": "#"
     }
   ],
   "teamArray": [
@@ -529,6 +535,162 @@
       "tw": "#",
       "ig": "#",
       "em": "9probalsen@gmail.com"
+    },
+    {
+      "key": 42,
+      "gen": "5",
+      "name": "Koushani Biswas",
+      "role": "App Dev | Design Team",
+      "image": "/Assets/Images/Gen5/koushani-biswas.jpg",
+      "li": "https://www.linkedin.com/in/koushani-biswas-a7b183302",
+      "gh": "https://github.com/KoushaniBiswas11",
+      "tw": "#",
+      "ig": "https://www.instagram.com/kou_11_biswas/",
+      "em": "koushanibiswas1@gmail.com"
+    },
+    {
+      "key": 43,
+      "gen": "5",
+      "name": "Anant Kumar",
+      "role": "AI/ML | PR/Outreach",
+      "image": "/Assets/Images/Gen5/anant-kumar.jpg",
+      "li": "https://www.linkedin.com/in/anant-kumar-3b650233a",
+      "gh": "https://github.com/anant262004",
+      "tw": "#",
+      "ig": "https://www.instagram.com/anant_sharma.26/",
+      "em": "ironmananant@gmail.com"
+    },
+    {
+      "key": 44,
+      "gen": "5",
+      "name": "Suraj Samanta",
+      "role": "DSA | Photography",
+      "image": "/Assets/Images/Gen5/suraj-samanta.jpg",
+      "li": "https://www.linkedin.com/in/suraj-samanta-5b1487325",
+      "gh": "https://github.com/opgopi201",
+      "tw": "#",
+      "ig": "https://www.instagram.com/surajsamanta210/",
+      "em": "surajgopu2006@gmail.com"
+    },
+    {
+      "key": 45,
+      "gen": "5",
+      "name": "Mukul Singh",
+      "role": "DSA | PR/Outreach",
+      "image": "/Assets/Images/Gen5/mukul-singh.jpg",
+      "li": "https://www.linkedin.com/in/mukul-singh-a45b83321/",
+      "gh": "https://github.com/Mukulsingh012",
+      "tw": "#",
+      "ig": "https://www.instagram.com/mukul__1__/",
+      "em": "ms9366865@gmail.com"
+    },
+    {
+      "key": 46,
+      "gen": "5",
+      "name": "Diganta Pal",
+      "role": "Web Dev | Design Team",
+      "image": "/Assets/Images/Gen5/diganta-pal.jpg",
+      "li": "https://www.linkedin.com/in/diganta-pal",
+      "gh": "https://github.com/dp2005317",
+      "tw": "#",
+      "ig": "#",
+      "em": "dp2005317@gmail.com"
+    },
+    {
+      "key": 47,
+      "gen": "5",
+      "name": "Suvam Chatterjee",
+      "role": "Web Dev | Social Media",
+      "image": "/Assets/Images/Gen5/suvam-chatterjee.jpg",
+      "li": "https://www.linkedin.com/in/suvam-chatterjee-ba6b922b2/",
+      "gh": "https://github.com/Suvam18",
+      "tw": "#",
+      "ig": "https://www.instagram.com/suv_am28/",
+      "em": "suvamchatterjee873@gmail.com"
+    },
+    {
+      "key": 48,
+      "gen": "5",
+      "name": "Samaresh Debnath",
+      "role": "DSA | Photography",
+      "image": "/Assets/Images/Gen5/samaresh-debnath.jpg",
+      "li": "https://www.linkedin.com/in/samaresh-debnath-714b7532a/",
+      "gh": "https://github.com/Samar2442",
+      "tw": "#",
+      "ig": "https://www.instagram.com/samaresh_rox.deb/",
+      "em": "samareshdebnath2442@gmail.com"
+    },
+    {
+      "key": 49,
+      "gen": "5",
+      "name": "Sneha Sharma",
+      "role": "C/C++ | Social Media",
+      "image": "/Assets/Images/Gen5/sneha-sharma.jpg",
+      "li": "https://www.linkedin.com/in/sneha2006/",
+      "gh": "https://github.com/Sneha-ops3124",
+      "tw": "#",
+      "ig": "https://www.instagram.com/",
+      "em": "snehasharma.311006@gmail.com"
+    },
+    {
+      "key": 50,
+      "gen": "5",
+      "name": "Om Majumder",
+      "role": "C/C++ | PR/Outreach",
+      "image": "/Assets/Images/Gen5/om-majumder.jpg",
+      "li": "https://www.linkedin.com/in/om-majumder-34a236376",
+      "gh": "https://github.com/settings/profile",
+      "tw": "#",
+      "ig": "https://www.instagram.com/ig_revo1406/",
+      "em": "ommajumder2005@gmail.com"
+    },
+    {
+      "key": 51,
+      "gen": "5",
+      "name": "Priya Maji",
+      "role": "C/C++ | Social Media",
+      "image": "/Assets/Images/Gen5/priya-maji.jpg",
+      "li": "https://www.linkedin.com/in/priya-maji-616493325",
+      "gh": "#",
+      "tw": "#",
+      "ig": "https://www.instagram.com/priya_87235/",
+      "em": "majipriya295@gmail.com"
+    },
+    {
+      "key": 52,
+      "gen": "5",
+      "name": "Aditya Roy",
+      "role": "AI/ML | Content Writing",
+      "image": "/Assets/Images/Gen5/aditya-roy.jpg",
+      "li": "https://www.linkedin.com/in/aditya-roy-322467331/",
+      "gh": "https://github.com/Aditya-180404",
+      "tw": "#",
+      "ig": "https://www.instagram.com/adirox249/",
+      "em": "aditya.roy180404@gmail.com"
+    },
+    {
+      "key": 53,
+      "gen": "5",
+      "name": "Akhilesh Kumar",
+      "role": "Web Dev | Content Writing",
+      "image": "/Assets/Images/Gen5/akhilesh-kumar.jpg",
+      "li": "https://www.linkedin.com/in/akhilesh-kumar-2k5/",
+      "gh": "https://github.com/chhotuyaduvanshi9955",
+      "tw": "#",
+      "ig": "https://www.linkedin.com/in/akhilesh-kumar-2k5/",
+      "em": "chhotuyaduvanshi9955@gmail.com"
+    },
+    {
+      "key": 54,
+      "gen": "5",
+      "name": "Piyush Kumar",
+      "role": "C/C++ | Content Writing",
+      "image": "/Assets/Images/Gen5/piyush-kumar.jpg",
+      "li": "https://www.linkedin.com/in/piyush-kumar-64a456331",
+      "gh": "https://github.com/Piyushk62",
+      "tw": "#",
+      "ig": "https://www.linkedin.com/in/piyush-kumar-64a456331",
+      "em": "piyushkumar73737@gmail.com"
     }
   ]
 }
